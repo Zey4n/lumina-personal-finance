@@ -29,7 +29,7 @@
 
 You can download the latest standalone **NSIS Setup Installer** or **Portable Executable** directly from GitHub Releases:
 
-👉 **[Download Latest Lumina Desktop Release](https://github.com/your-username/lumina-finance/releases)**
+👉 **[Download Latest Lumina Desktop Release](https://github.com/Zey4n/lumina-personal-finance/releases)**
 
 ---
 
@@ -42,7 +42,7 @@ You can download the latest standalone **NSIS Setup Installer** or **Portable Ex
 ### 2. Installation
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/lumina-finance.git
+git clone https://github.com/Zey4n/lumina-personal-finance.git
 cd "Lumina - Personal Finance"
 
 # Install dependencies
@@ -64,23 +64,24 @@ npm run electron:dev
 ```bash
 npm run dist
 ```
-The compiled output (`Lumina Setup 1.0.0.exe` and `Lumina 1.0.0.exe`) will be generated inside the `release/` directory.
+The compiled outputs (`Lumina Setup 1.0.0.exe` and `Lumina 1.0.0.exe`) will be generated inside the `release/` directory.
 
 ---
 
-## 📦 Automated GitHub Releases
+## 📦 Manual Release / Distribution
 
-Automated builds are configured using **GitHub Actions** (`.github/workflows/release.yml`).
+To publish a new desktop release on GitHub:
 
-To trigger an automated release build:
-```bash
-# Tag a new release version
-git tag -a v1.0.0 -m "Release version 1.0.0"
-
-# Push tag to GitHub
-git push origin v1.0.0
-```
-GitHub Actions will automatically package the app on a Windows runner and upload the `.exe` installer directly to the **Releases** page.
+1. **Build the production executable locally:**
+   ```bash
+   npm run dist
+   ```
+2. **Locate the generated executable** in the `release/` directory (`Lumina Setup 1.0.0.exe` or `Lumina 1.0.0.exe`).
+3. **Publish to GitHub Releases:**
+   - Navigate to [GitHub Releases](https://github.com/Zey4n/lumina-personal-finance/releases).
+   - Click **Draft a new release**.
+   - Create a tag (e.g. `v1.0.0`) and title.
+   - Attach the generated `.exe` file manually as a binary asset and click **Publish release**.
 
 ---
 
