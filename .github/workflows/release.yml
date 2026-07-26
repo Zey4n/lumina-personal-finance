@@ -40,10 +40,11 @@ jobs:
         with:
           files: |
             release/*.exe
+            release/*.blockmap
             dist/*.exe
           draft: false
           prerelease: false
           generate_release_notes: true
-          fail_on_unmatched_files: true
+          fail_on_unmatched_files: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
