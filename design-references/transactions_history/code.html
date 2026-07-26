@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transactions | FinanceFlow</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-container": "#ffdfdc",
+                        "outline": "#717783",
+                        "surface-tint": "#005eb1",
+                        "tertiary": "#a30014",
+                        "outline-variant": "#c1c6d4",
+                        "surface-dim": "#dadada",
+                        "on-secondary-fixed-variant": "#005303",
+                        "on-surface-variant": "#414752",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-container": "#dbe7ff",
+                        "secondary": "#006e06",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#930011",
+                        "secondary-fixed": "#94fa81",
+                        "on-primary-fixed": "#001c3b",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#a6c8ff",
+                        "primary": "#004f96",
+                        "surface-container": "#eeeeee",
+                        "secondary-container": "#91f77e",
+                        "surface": "#f9f9f9",
+                        "primary-container": "#0067c0",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#d5e3ff",
+                        "on-tertiary-fixed": "#410003",
+                        "surface-container-low": "#f3f3f3",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9f9",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3131",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1a1c1c",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-secondary-container": "#007306",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "on-secondary-fixed": "#002200",
+                        "secondary-fixed-dim": "#79dd68",
+                        "on-primary-fixed-variant": "#004787",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#a6c8ff",
+                        "tertiary-container": "#cc1723"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "280px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "stack-lg": "32px",
+                        "container-padding": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "display": ["Hanken Grotesk"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["11px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+            overflow-x: hidden;
+        }
+        .acrylic-sidebar {
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+        }
+        .mica-header {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c1c6d4;
+            border-radius: 10px;
+        }
+        .transaction-row:hover {
+            background-color: #f3f3f3;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased">
+<!-- SIDE NAV BAR -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 z-50 bg-surface-container-low/80 backdrop-blur-3xl border-r border-outline-variant/30 flex flex-col p-gutter acrylic-sidebar">
+<div class="mb-stack-lg px-stack-sm">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">FinanceFlow</h1>
+<p class="font-label-sm text-on-surface-variant opacity-70">Premium Account</p>
+</div>
+<nav class="flex-grow space-y-unit">
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>Transactions</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-unit border-t border-outline-variant/20 pt-gutter">
+<div class="flex items-center gap-stack-md px-stack-sm mb-stack-md">
+<img class="w-10 h-10 rounded-full border border-outline-variant/30" data-alt="A professional close-up studio portrait of a young executive with a friendly smile, clean lighting, minimalist grey background, high resolution, soft corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBJoXTPiwujiHgxlDhAzX7Nwlju9cVJ_ZE1M7tWVC5dX9L0D2xI7iCOTRDq3s_ywN64ycYBz7dz7_Vdu9cojyxE-DJvD3Tk9MomyaibTB56wgEFRDnSuN9B8ty5CAKl7Ixk2RzqvKdkTYlnkzjS1av-ZlDP2mqfYzOiyZ7Pi4yoKYtP1afcW_-Ba7Ow5yLF2mTC5qBRrLrmwmSvemGXLuVTri-rsH0SQGOogzavVI_u1Sm2fVhxnTg"/>
+<div class="overflow-hidden">
+<p class="font-label-sm font-bold truncate">Alex Morgan</p>
+<p class="text-[10px] text-on-surface-variant truncate">Standard Plan</p>
+</div>
+</div>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help</span>
+</a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- TOP NAV BAR -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-surface/50 backdrop-blur-xl border-b border-outline-variant/20 flex justify-between items-center px-gutter z-40 mica-header ml-sidebar-width">
+<div class="flex items-center gap-stack-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-surface-container-low border border-outline-variant/30 rounded-full pl-10 pr-4 py-1.5 text-label-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Search transactions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-lg font-bold text-label-md hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add Transaction
+            </button>
+<div class="flex items-center gap-stack-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high/50 text-on-surface-variant transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high/50 text-on-surface-variant transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="ml-[280px] pt-24 px-gutter pb-stack-lg max-w-[1400px] mx-auto grid grid-cols-12 gap-gutter">
+<!-- Header Section -->
+<div class="col-span-12 mb-stack-md flex items-end justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Transactions</h2>
+<p class="text-on-surface-variant">Review and manage your financial activity across all accounts.</p>
+</div>
+<div class="flex bg-surface-container border border-outline-variant/30 rounded-lg p-1">
+<button class="px-stack-md py-1.5 rounded-md bg-surface-container-lowest shadow-sm text-primary font-bold text-label-md">All</button>
+<button class="px-stack-md py-1.5 rounded-md hover:bg-surface-container-high text-on-surface-variant text-label-md">Savings</button>
+<button class="px-stack-md py-1.5 rounded-md hover:bg-surface-container-high text-on-surface-variant text-label-md">Expenses</button>
+</div>
+</div>
+<!-- Left Column: Transaction List -->
+<div class="col-span-12 xl:col-span-8 space-y-gutter">
+<!-- Filter Bar -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-stack-md flex items-center justify-between">
+<div class="flex items-center gap-stack-md">
+<div class="flex items-center gap-1.5 px-3 py-1.5 border border-outline-variant/40 rounded-full text-label-sm text-on-surface-variant">
+<span>Date: Last 30 Days</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 border border-outline-variant/40 rounded-full text-label-sm text-on-surface-variant">
+<span>Category: All</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm text-outline">Sort by:</span>
+<span class="font-bold text-label-sm">Date (Newest)</span>
+<span class="material-symbols-outlined text-[18px]">swap_vert</span>
+</div>
+</div>
+<!-- Table View -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 border-b border-outline-variant/20">
+<th class="px-gutter py-4 font-bold text-label-sm text-outline uppercase tracking-wider">Date</th>
+<th class="px-gutter py-4 font-bold text-label-sm text-outline uppercase tracking-wider">Category</th>
+<th class="px-gutter py-4 font-bold text-label-sm text-outline uppercase tracking-wider">Note</th>
+<th class="px-gutter py-4 font-bold text-label-sm text-outline uppercase tracking-wider text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Today's Transactions -->
+<tr class="transaction-row transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-bold">Oct 24, 2023</span>
+<span class="text-[11px] text-outline">10:45 AM</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm">Grocery</span>
+</td>
+<td class="px-gutter py-4">
+<span class="text-on-surface-variant">Weekly restock at Whole Foods</span>
+</td>
+<td class="px-gutter py-4 text-right">
+<span class="font-bold text-tertiary">-$124.50</span>
+</td>
+</tr>
+<tr class="transaction-row transition-colors">
+<td class="px-gutter py-4 text-outline font-label-sm" colspan="4">Oct 23, 2023</td>
+</tr>
+<tr class="transaction-row transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-bold">Oct 23, 2023</span>
+<span class="text-[11px] text-outline">04:12 PM</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm">Salary</span>
+</td>
+<td class="px-gutter py-4">
+<span class="text-on-surface-variant">TechCorp Monthly Deposit</span>
+</td>
+<td class="px-gutter py-4 text-right">
+<span class="font-bold text-secondary">+$4,250.00</span>
+</td>
+</tr>
+<tr class="transaction-row transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-bold">Oct 23, 2023</span>
+<span class="text-[11px] text-outline">09:30 AM</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm">Rent</span>
+</td>
+<td class="px-gutter py-4">
+<span class="text-on-surface-variant">Apartment Monthly Payment</span>
+</td>
+<td class="px-gutter py-4 text-right">
+<span class="font-bold text-tertiary">-$1,800.00</span>
+</td>
+</tr>
+<tr class="transaction-row transition-colors">
+<td class="px-gutter py-4 text-outline font-label-sm" colspan="4">Oct 21, 2023</td>
+</tr>
+<tr class="transaction-row transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-bold">Oct 21, 2023</span>
+<span class="text-[11px] text-outline">01:55 PM</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm">Coffee</span>
+</td>
+<td class="px-gutter py-4">
+<span class="text-on-surface-variant">Starbucks Reserve</span>
+</td>
+<td class="px-gutter py-4 text-right">
+<span class="font-bold text-tertiary">-$6.75</span>
+</td>
+</tr>
+<tr class="transaction-row transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex flex-col">
+<span class="font-bold">Oct 21, 2023</span>
+<span class="text-[11px] text-outline">11:10 AM</span>
+</div>
+</td>
+<td class="px-gutter py-4">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm">Transfer</span>
+</td>
+<td class="px-gutter py-4">
+<span class="text-on-surface-variant">Move to High-Yield Savings</span>
+</td>
+<td class="px-gutter py-4 text-right">
+<span class="font-bold text-secondary">+$500.00</span>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-gutter flex items-center justify-center border-t border-outline-variant/10">
+<button class="text-primary font-bold text-label-md hover:underline">Load More Transactions</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Forms & AI -->
+<div class="col-span-12 xl:col-span-4 space-y-gutter">
+<!-- AI Smart Entry Chatbox -->
+<div class="bg-primary text-on-primary rounded-xl p-stack-md shadow-xl relative overflow-hidden group">
+<!-- Abstract BG Effect -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-on-primary/10 rounded-full blur-3xl pointer-events-none group-hover:scale-110 transition-transform duration-700"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-stack-md">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<h3 class="font-bold text-label-md">Smart Quick Entry</h3>
+</div>
+<div class="bg-on-primary/10 rounded-lg p-3 mb-4 min-h-[60px] flex items-center italic text-on-primary/80 text-body-md border border-on-primary/20">
+                        "Coffee $5.50 today morning"
+                    </div>
+<div class="relative">
+<input class="w-full bg-on-primary text-primary font-bold rounded-lg pl-4 pr-12 py-3 focus:outline-none focus:ring-4 focus:ring-on-primary/30 border-none placeholder:text-primary/40" placeholder="Type '+50 Savings' or '-15 Lunch'..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary-container text-on-primary-container p-2 rounded-md hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<p class="text-[11px] mt-2 opacity-70">Use + for savings/income and - for expenses.</p>
+</div>
+</div>
+<!-- Manual Entry Form -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-stack-md">
+<div class="flex items-center gap-2 mb-stack-md">
+<span class="material-symbols-outlined text-outline">edit_note</span>
+<h3 class="font-bold text-label-md text-on-surface">Manual Entry</h3>
+</div>
+<form class="space-y-4">
+<div class="space-y-1.5">
+<label class="text-label-sm font-bold text-on-surface-variant">Amount</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-outline">$</span>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg pl-8 pr-4 py-2 font-bold focus:border-primary focus:ring-0" placeholder="0.00" step="0.01" type="number"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-stack-md">
+<div class="space-y-1.5">
+<label class="text-label-sm font-bold text-on-surface-variant">Date</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-3 py-2 text-label-md focus:border-primary focus:ring-0" type="date"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-sm font-bold text-on-surface-variant">Category</label>
+<select class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-3 py-2 text-label-md focus:border-primary focus:ring-0 appearance-none">
+<option>Shopping</option>
+<option>Salary</option>
+<option>Utilities</option>
+<option>Transport</option>
+<option>Savings</option>
+</select>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-sm font-bold text-on-surface-variant">Note</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-3 py-2 text-body-md focus:border-primary focus:ring-0" placeholder="Describe the transaction..." rows="3"></textarea>
+</div>
+<button class="w-full py-3 bg-surface-container-highest text-on-surface font-bold rounded-lg border border-outline-variant/30 hover:bg-surface-container-high transition-colors active:scale-[0.99]" type="submit">
+                        Save Transaction
+                    </button>
+</form>
+</div>
+<!-- Savings Goal Widget -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-stack-md">
+<div class="flex items-center justify-between mb-stack-md">
+<h3 class="font-bold text-label-md text-on-surface">Savings Goal</h3>
+<span class="text-label-sm text-secondary font-bold">75%</span>
+</div>
+<div class="space-y-stack-sm">
+<div class="flex justify-between text-label-sm">
+<span class="text-outline">Europe Trip 2024</span>
+<span class="text-on-surface font-bold">$3,750 / $5,000</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Interactions Script -->
+<script>
+        // Simple micro-interactions
+        document.querySelectorAll('button, a').forEach(elem => {
+            elem.addEventListener('click', function(e) {
+                if (this.tagName === 'A' && this.getAttribute('href') === '#') e.preventDefault();
+            });
+        });
+
+        // Filter toggle effect
+        const filterButtons = document.querySelectorAll('.flex.bg-surface-container button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-surface-container-lowest', 'shadow-sm', 'text-primary', 'font-bold');
+                    b.classList.add('hover:bg-surface-container-high', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-surface-container-lowest', 'shadow-sm', 'text-primary', 'font-bold');
+                btn.classList.remove('hover:bg-surface-container-high', 'text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

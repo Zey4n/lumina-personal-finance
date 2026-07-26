@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Production build outputs
+dist/
+out/
+release/
+
+# Environment and sensitive data
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System and IDE files
+.DS_Store
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Temporary files
+scratch/

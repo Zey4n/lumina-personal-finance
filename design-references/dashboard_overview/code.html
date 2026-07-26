@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinanceFlow - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-mica {
+            background: rgba(249, 249, 249, 0.8);
+            backdrop-filter: blur(30px) saturate(150%);
+        }
+        .acrylic-sidebar {
+            background: rgba(243, 243, 243, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .card-shine {
+            position: relative;
+        }
+        .card-shine::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+            border-radius: inherit;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e2e2;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-container": "#ffdfdc",
+                        "outline": "#717783",
+                        "surface-tint": "#005eb1",
+                        "tertiary": "#a30014",
+                        "outline-variant": "#c1c6d4",
+                        "surface-dim": "#dadada",
+                        "on-secondary-fixed-variant": "#005303",
+                        "on-surface-variant": "#414752",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-container": "#dbe7ff",
+                        "secondary": "#006e06",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#930011",
+                        "secondary-fixed": "#94fa81",
+                        "on-primary-fixed": "#001c3b",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#a6c8ff",
+                        "primary": "#004f96",
+                        "surface-container": "#eeeeee",
+                        "secondary-container": "#91f77e",
+                        "surface": "#f9f9f9",
+                        "primary-container": "#0067c0",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#d5e3ff",
+                        "on-tertiary-fixed": "#410003",
+                        "surface-container-low": "#f3f3f3",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9f9",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3131",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1a1c1c",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-secondary-container": "#007306",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "on-secondary-fixed": "#002200",
+                        "secondary-fixed-dim": "#79dd68",
+                        "on-primary-fixed-variant": "#004787",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#a6c8ff",
+                        "tertiary-container": "#cc1723"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "280px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "stack-lg": "32px",
+                        "container-padding": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "display": ["Hanken Grotesk"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "display": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["11px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- SIDE NAV BAR -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 bg-surface-container-low/80 backdrop-blur-3xl border-r border-outline-variant/30 flex flex-col p-gutter z-50">
+<div class="mb-stack-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">FinanceFlow</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Premium Account</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm bg-primary-container text-on-primary-container rounded-lg font-bold transition-transform active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+                Transactions
+            </a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+                Reports
+            </a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto space-y-1 border-t border-outline-variant/20 pt-stack-md">
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help
+            </a>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Sign Out
+            </a>
+<div class="flex items-center gap-3 mt-stack-md px-stack-md">
+<div class="w-10 h-10 rounded-full border-2 border-primary-fixed bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up professional headshot of a successful financial advisor with a friendly expression, set against a blurred high-end corporate office background. The lighting is soft and natural, emphasizing trust and competence. The image uses a clean, bright, and professional color palette consistent with a modern banking interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN1-cPinJmWwrVoiszhCYGtWb73hpMf_uGtCZX-BtUhroxcatNKsBIhbjfi4snKBUjiaotzdknc6o537FJZQKZhWROSMNRAkqqBj0OY84uTz6jk_o07bOnP9iYA7kryrgjpDaf8iFJ-169gnAl7LXM1PARPrlvC7jhgWaatd3LXM8f3Zvnix_Gvyeyh2L6YH56tHaG_pywcprPZflBTF6X35e77U6IO9mTUfTMdexMcEbvTewMwLu5"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface font-bold">Alex Rivera</span>
+<span class="text-[10px] uppercase tracking-wider text-outline">Pro Plan</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- TOP NAV BAR -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-surface/50 backdrop-blur-xl border-b border-outline-variant/20 flex justify-between items-center px-gutter z-40">
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-surface-container-low border-none focus:ring-1 focus:ring-primary rounded-full pl-10 pr-4 py-1.5 text-body-md w-64 transition-all" placeholder="Search transactions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30 mx-2"></div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-lg font-bold text-label-md hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add Transaction
+            </button>
+</div>
+</header>
+<!-- MAIN CONTENT AREA -->
+<main class="ml-[280px] mt-16 p-stack-lg h-[calc(100vh-64px)] overflow-y-auto overflow-x-hidden">
+<div class="max-w-[1200px] mx-auto space-y-stack-lg">
+<!-- HEADER SECTION -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display text-display text-on-surface">Dashboard</h2>
+<p class="font-body-lg text-on-surface-variant">Welcome back, your financial status is looking stable.</p>
+</div>
+<div class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant bg-surface-container rounded-lg px-3 py-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                    Oct 1, 2023 - Oct 31, 2023
+                </div>
+</div>
+<!-- BENTO GRID CARDS -->
+<div class="grid grid-cols-12 gap-6">
+<!-- TOTAL BALANCE CARD -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 card-shine flex flex-col justify-between min-h-[220px] shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-md text-label-md text-outline uppercase tracking-widest">Total Balance</span>
+<div class="mt-2 flex items-baseline gap-2">
+<h3 class="font-display text-[48px] font-extrabold text-on-surface leading-tight">$42,850.20</h3>
+<span class="text-secondary font-bold text-label-md flex items-center">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+                                    2.4%
+                                </span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined font-bold">account_balance_wallet</span>
+</div>
+</div>
+<div class="mt-auto">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm text-outline">Available Credit</span>
+<span class="text-label-sm font-bold text-on-surface">$12,000.00</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full">
+<div class="w-4/5 h-full bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- MONTHLY SAVINGS -->
+<div class="col-span-12 md:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 card-shine shadow-sm">
+<div class="flex flex-col h-full">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary mb-4">
+<span class="material-symbols-outlined">savings</span>
+</div>
+<span class="font-label-md text-label-md text-outline">Monthly Savings</span>
+<h4 class="font-headline-lg text-headline-lg font-bold text-on-surface mt-1">$3,420.00</h4>
+<div class="mt-auto pt-4 flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-blue-500 flex items-center justify-center text-[8px] text-white font-bold">GT</div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-green-500 flex items-center justify-center text-[8px] text-white font-bold">H</div>
+</div>
+<span class="text-label-sm text-on-surface-variant italic">2 Goals active</span>
+</div>
+</div>
+</div>
+<!-- MONTHLY EXPENSES -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 card-shine shadow-sm">
+<div class="flex flex-col h-full">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-tertiary font-bold text-label-sm">-12% from last mo.</span>
+</div>
+<span class="font-label-md text-label-md text-outline">Monthly Expenses</span>
+<h4 class="font-headline-lg text-headline-lg font-bold text-on-surface mt-1">$1,840.45</h4>
+<div class="mt-4 grid grid-cols-2 gap-2">
+<div class="bg-surface-container-low p-2 rounded-lg">
+<span class="block text-[10px] text-outline uppercase">Food</span>
+<span class="font-bold text-label-md">$450</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-lg">
+<span class="block text-[10px] text-outline uppercase">Rent</span>
+<span class="font-bold text-label-md">$1,200</span>
+</div>
+</div>
+</div>
+</div>
+<!-- MINI CHART SECTION -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 shadow-sm overflow-hidden relative">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Recent Activity</h4>
+<p class="text-label-md text-outline">7-day cash flow overview</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-label-sm bg-surface-container rounded-md hover:bg-surface-container-high transition-colors">Income</button>
+<button class="px-3 py-1 text-label-sm text-outline hover:text-on-surface transition-colors">Outcome</button>
+</div>
+</div>
+<div class="h-48 flex items-end justify-between gap-4 px-2">
+<!-- Simulated Bars -->
+<div class="flex flex-col items-center gap-2 group w-full">
+<div class="w-full bg-primary/20 rounded-t-sm h-12 group-hover:bg-primary transition-all relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$1.2k</div>
+</div>
+<span class="text-label-sm text-outline">Mon</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full">
+<div class="w-full bg-primary/20 rounded-t-sm h-24 group-hover:bg-primary transition-all relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$2.4k</div>
+</div>
+<span class="text-label-sm text-outline">Tue</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full">
+<div class="w-full bg-primary/20 rounded-t-sm h-32 group-hover:bg-primary transition-all relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$3.1k</div>
+</div>
+<span class="text-label-sm text-outline">Wed</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full">
+<div class="w-full bg-primary/20 rounded-t-sm h-20 group-hover:bg-primary transition-all relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$1.8k</div>
+</div>
+<span class="text-label-sm text-outline">Thu</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full">
+<div class="w-full bg-primary/20 rounded-t-sm h-36 group-hover:bg-primary transition-all relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$4.2k</div>
+</div>
+<span class="text-label-sm text-outline">Fri</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full">
+<div class="w-full bg-primary/20 rounded-t-sm h-16 group-hover:bg-primary transition-all relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$1.4k</div>
+</div>
+<span class="text-label-sm text-outline">Sat</span>
+</div>
+<div class="flex flex-col items-center gap-2 group w-full">
+<div class="w-full bg-primary/20 rounded-t-sm h-28 group-hover:bg-primary transition-all relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$2.8k</div>
+</div>
+<span class="text-label-sm text-outline">Sun</span>
+</div>
+</div>
+</div>
+<!-- SIDE QUICK ACTION / CATEGORIES -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 shadow-sm">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-4">Spending Categories</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="flex-1">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface">Entertainment</span>
+<span class="font-bold">32%</span>
+</div>
+<div class="w-full h-1 bg-surface-container mt-1">
+<div class="w-[32%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="flex-1">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface">Grocery</span>
+<span class="font-bold">45%</span>
+</div>
+<div class="w-full h-1 bg-surface-container mt-1">
+<div class="w-[45%] h-full bg-secondary"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<div class="flex-1">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface">Travel</span>
+<span class="font-bold">18%</span>
+</div>
+<div class="w-full h-1 bg-surface-container mt-1">
+<div class="w-[18%] h-full bg-tertiary"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-6 p-4 bg-primary/5 rounded-lg border border-primary/10">
+<p class="text-label-sm text-primary-container leading-relaxed">
+<span class="font-bold">Pro Tip:</span> You've spent 15% less on Entertainment this month compared to your usual average. Keep it up!
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- QUICK ENTRY CHATBOX (FLOATING) -->
+<div class="fixed bottom-8 right-8 w-[360px] z-50" id="quickEntryContainer">
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-2xl overflow-hidden flex flex-col transition-all duration-300" id="chatWindow">
+<!-- Header -->
+<div class="bg-primary px-4 py-3 flex justify-between items-center text-on-primary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+<span class="font-bold text-label-md">Quick Entry</span>
+</div>
+<button class="p-1 hover:bg-white/20 rounded-full transition-colors" onclick="toggleChat()">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<!-- History -->
+<div class="p-4 h-48 overflow-y-auto space-y-3 bg-surface-bright flex flex-col" id="chatHistory">
+<div class="bg-surface-container-low p-2.5 rounded-lg rounded-tl-none self-start max-w-[80%]">
+<p class="text-label-sm">Type something like <span class="font-bold text-primary">+ 500</span> for income or <span class="font-bold text-tertiary">- 20</span> for an expense.</p>
+</div>
+</div>
+<!-- Input -->
+<div class="p-3 border-t border-outline-variant/20 bg-surface">
+<form class="flex gap-2" id="quickEntryForm">
+<input autocomplete="off" class="flex-1 bg-surface-container-low border-none focus:ring-1 focus:ring-primary rounded-lg text-body-md py-2 px-3 placeholder:text-outline/60" id="entryInput" placeholder="Update balance..." type="text"/>
+<button class="w-10 h-10 bg-primary text-on-primary rounded-lg flex items-center justify-center transition-transform active:scale-90" type="submit">
+<span class="material-symbols-outlined">send</span>
+</button>
+</form>
+</div>
+</div>
+<!-- Minimized State Trigger -->
+<button class="hidden absolute right-0 bottom-0 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-105 active:scale-95" id="chatToggleBtn" onclick="toggleChat()">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+<script>
+        const chatWindow = document.getElementById('chatWindow');
+        const chatToggleBtn = document.getElementById('chatToggleBtn');
+        const chatHistory = document.getElementById('chatHistory');
+        const entryForm = document.getElementById('quickEntryForm');
+        const entryInput = document.getElementById('entryInput');
+
+        let isChatOpen = true;
+
+        function toggleChat() {
+            isChatOpen = !isChatOpen;
+            if (isChatOpen) {
+                chatWindow.style.display = 'flex';
+                chatToggleBtn.classList.add('hidden');
+            } else {
+                chatWindow.style.display = 'none';
+                chatToggleBtn.classList.remove('hidden');
+            }
+        }
+
+        entryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = entryInput.value.trim();
+            if (!val) return;
+
+            // Add user message
+            addMessage(val, 'user');
+            
+            // Logic parsing
+            setTimeout(() => {
+                const amount = parseFloat(val.replace(/[^0-9.-]/g, ''));
+                if (val.includes('+')) {
+                    addMessage(`Confirmed. Added $${amount.toFixed(2)} to your balance.`, 'system');
+                } else if (val.includes('-')) {
+                    addMessage(`Recorded. Deducted $${Math.abs(amount).toFixed(2)} from your monthly expenses.`, 'system');
+                } else {
+                    addMessage("I didn't quite catch that. Try using '+' or '-' before the amount.", 'system');
+                }
+            }, 600);
+
+            entryInput.value = '';
+        });
+
+        function addMessage(text, type) {
+            const msg = document.createElement('div');
+            msg.className = type === 'user' 
+                ? 'bg-primary text-on-primary p-2.5 rounded-lg rounded-tr-none self-end max-w-[80%] text-label-sm shadow-sm'
+                : 'bg-surface-container-high p-2.5 rounded-lg rounded-tl-none self-start max-w-[80%] text-label-sm shadow-sm border border-outline-variant/10';
+            msg.innerText = text;
+            chatHistory.appendChild(msg);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        // Initialize view
+        window.addEventListener('load', () => {
+            // Optional: starting animation or data fetch logic
+        });
+    </script>
+</body></html>
